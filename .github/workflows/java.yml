@@ -1,0 +1,23 @@
+name: Java Hello World
+
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: javac Main.java
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hello-class
+          path: Main.class
+
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: hello-class
+      - run: java Main
