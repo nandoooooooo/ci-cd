@@ -1,0 +1,24 @@
+name: Hello Containers
+
+on: [push, workflow_dispatch]
+
+jobs:
+  hi_alpine:
+    runs-on: ubuntu-latest
+    container: alpine
+    steps:
+      - run: echo "Hi from alpine"
+      - run: cat /etc/os-release
+
+  hi_busybox:
+    runs-on: ubuntu-latest
+    container: busybox
+    steps:
+      - run: echo "Hi from busybox"
+      - run: busybox | head -n 1
+
+  hi_default:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Hi from the ubuntu-latest runner"
+      - run: cat /etc/os-release
