@@ -1,0 +1,19 @@
+name: Print Variables
+
+on: [push, workflow_dispatch]
+
+env:                                   # workflow level → all jobs
+  REPO_NAME: ${{ github.repository }}
+  WORKFLOW_NAME: ${{ github.workflow }}
+
+jobs:
+  print_info:
+    runs-on: ubuntu-latest
+    env:                               # job level → only this job
+      BRANCH_NAME: ${{ github.ref_name }}
+      JOB_NAME: ${{ github.job }}
+    steps:
+      - run: echo "Repository: $REPO_NAME"
+      - run: echo "Branch:     $BRANCH_NAME"
+      - run: echo "Workflow:   $WORKFLOW_NAME"
+      - run: echo "Job:        $JOB_NAME"
